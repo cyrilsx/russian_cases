@@ -17,16 +17,19 @@ app/     Kubernetes resources (namespace, Secret, Deployment with /actuator/heal
 1. Terraform >= 1.6, OpenStack CLI, kubectl, ssh keypair uploaded:
    `openstack keypair create mykey --public-key ~/.ssh/id_rsa.pub`
 2. Infomaniak Public Cloud credentials: download the **OpenStack RC file** in the
-   Infomaniak console and `source openrc.sh` (sets `OS_*`), or configure
-   `~/.config/openstack/clouds.yaml` with a `infomaniak` entry and set
-   `cloud_name = "infomaniak"`.
+   Infomaniak console (project → API → "OpenStack RC file v3") and `source openrc.sh`
+   — that sets `OS_*` env vars, which is all the provider needs (no clouds.yaml required;
+   do NOT set `OS_CLOUD`). Only if you prefer clouds.yaml: create
+   `~/.config/openstack/clouds.yaml` with an `infomaniak` entry and set
+   `cloud_name = "infomaniak"` in terraform.tfvars.
 3. The container image published by CI: `ghcr.io/cyrilsx/russian_cases/backend:latest`
    (make the ghcr package **public** first, see README).
 
 ## Deploy
 ```bash
+source ~/openrc.sh                             # OS_* env — no clouds.yaml needed
 cd deploy/infomaniak/terraform/infra
-cp terraform.tfvars.example terraform.tfvars   # adjust flavors/zone/keypair
+cp terraform.tfvars.example terraform.tfvars   # adjust flavors/zone/keypair (leave cloud_name empty)
 terraform init
 terraform apply                                # ~10 min: VMs + kubeadm + LB
 

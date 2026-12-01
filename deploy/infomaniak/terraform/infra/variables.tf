@@ -1,7 +1,7 @@
 variable "cloud_name" {
-  description = "Entry in clouds.yaml / OS_CLOUD env (Infomaniak Public Cloud project)"
+  description = "clouds.yaml entry to use. Leave empty to authenticate via OS_* env vars (source the Infomaniak OpenStack RC file instead)"
   type        = string
-  default     = "infomaniak"
+  default     = ""
 }
 
 variable "zone" {

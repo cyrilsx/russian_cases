@@ -1,7 +1,8 @@
 # Copy to terraform.tfvars and fill in. Auth comes from the environment:
 #   source <infomaniak-openstack-rc-file>.sh   # sets OS_* vars; or set OS_CLOUD=infomaniak
 
-# cloud_name      = "infomaniak"                  # clouds.yaml entry / OS_CLOUD
+# cloud_name      = ""                            # empty = use OS_* env from the RC file (source openrc.sh);
+                                                  # set to "infomaniak" only if you use ~/.config/openstack/clouds.yaml
 # zone            = "nova"
 # image           = "Ubuntu 24.04 LTS"
 # flavor_control  = "a4-ram8-disk50-perf1"
