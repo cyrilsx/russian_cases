@@ -694,6 +694,11 @@ dialog::backdrop {
     gap: var(--space-1);
 }
 
+/* ID selector above beats .hidden (0-1-0), so restate it explicitly */
+#logout-btn.hidden {
+    display: none;
+}
+
 .btn:disabled,
 .option:disabled {
     opacity: 0.55;
