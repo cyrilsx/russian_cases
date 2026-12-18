@@ -279,7 +279,7 @@ function applyLang() {
     el("password-label").textContent = t().password;
     el("login-btn").textContent = t().login;
     el("register-btn").textContent = t().register;
-    el("logout-label").textContent = t().logout;
+    renderAuthButton();
     el("skip-link").textContent = t().skipLink;
     el("main-nav").setAttribute("aria-label", t().navLabel);
     el("admin-view").setAttribute("aria-label", t().admin);
@@ -306,11 +306,19 @@ function applyLang() {
     }
 }
 
+function renderAuthButton() {
+    // The header button reflects the auth state: "Se connecter" when logged out,
+    // "Se déconnecter" when logged in (was a static label before).
+    const label = state.token ? t().logout : t().login;
+    el("logout-label").textContent = label;
+    el("logout-btn").setAttribute("aria-label", label);
+}
+
 function showAuth() {
     el("auth-section").classList.remove("hidden");
     el("main-content").classList.add("hidden");
     el("current-user").classList.add("hidden");
-    el("logout-btn").classList.add("hidden");
+    renderAuthButton();
 }
 
 function showApp() {
@@ -318,7 +326,7 @@ function showApp() {
     el("main-content").classList.remove("hidden");
     el("current-user").textContent = t().loggedInAs + state.username;
     el("current-user").classList.remove("hidden");
-    el("logout-btn").classList.remove("hidden");
+    renderAuthButton();
 }
 
 async function authenticate(mode) {
@@ -898,7 +906,14 @@ el("lang-fr").addEventListener("click", () => { state.lang = "fr"; applyLang(); 
 el("lang-en").addEventListener("click", () => { state.lang = "en"; applyLang(); });
 el("login-btn").addEventListener("click", () => authenticate("login"));
 el("register-btn").addEventListener("click", () => authenticate("register"));
-el("logout-btn").addEventListener("click", logout);
+el("logout-btn").addEventListener("click", () => {
+    if (state.token) {
+        logout();
+    } else {
+        showAuth();
+        el("username").focus();
+    }
+});
 el("nav-quiz-btn").addEventListener("click", () => setView("quiz"));
 el("nav-admin-btn").addEventListener("click", () => setView("admin"));
 document.querySelectorAll(".admin-tab").forEach((b) =>

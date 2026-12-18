@@ -258,6 +258,8 @@ await tick();
 // ---------- scenario ----------
 check(el("auth-section").classList.contains("hidden") === false, "initial view: auth form visible");
 check(el("main-content").classList.contains("hidden") === true, "initial view: main hidden");
+check(el("logout-label").textContent === "Se connecter", "logged out: header button reads 'Se connecter'");
+check(el("logout-btn").classList.contains("hidden") === false, "header auth button visible while logged out");
 
 el("username").value = "alice";
 el("password").value = "secret1";
@@ -267,6 +269,7 @@ check(el("main-content").classList.contains("hidden") === false, "after register
 check(el("auth-section").classList.contains("hidden") === true, "after register: auth hidden");
 check(store.get("rc-token") === "tok-alice", "token persisted in localStorage");
 check(el("current-user").textContent.includes("alice"), "header shows signed-in user");
+check(el("logout-label").textContent === "Se déconnecter", "logged in: header button reads 'Se déconnecter'");
 await tick(); await tick();
 check(el("levels").children.length === 2, "levels list rendered (2 level cards)");
 check(el("levels").children[0].querySelector("h3").textContent === "Nominatif", "level card shows localized title");
@@ -341,6 +344,7 @@ el("logout-btn").click();
 await tick();
 check(el("auth-section").classList.contains("hidden") === false, "logout -> auth view again");
 check(localStorage.getItem("rc-token") === null, "token cleared on logout");
+check(el("logout-label").textContent === "Se connecter", "after logout: header button label back to 'Se connecter'");
 
 console.log();
 if (failures) { console.log(failures + " FAILURES"); process.exit(1); }
